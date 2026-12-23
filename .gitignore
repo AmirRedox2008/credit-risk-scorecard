@@ -1,0 +1,37 @@
+# Data (Kaggle files are large and licensed - never commit them)
+data/raw/
+data/processed/
+*.csv
+*.zip
+*.7z
+*.parquet
+
+# Model artifacts and generated reports
+models/
+reports/
+*.pkl
+*.joblib
+*.npy
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Kaggle credentials
+kaggle.json
+.kaggle/

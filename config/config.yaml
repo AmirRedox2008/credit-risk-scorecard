@@ -1,0 +1,43 @@
+data:
+  raw_dir: data/raw
+  target: TARGET
+  id_column: SK_ID_CURR
+
+preprocessing:
+  # columns with more missing share than this are dropped
+  missing_threshold: 0.60
+  # sentinel values that actually mean "missing / not applicable"
+  anomaly_values:
+    DAYS_EMPLOYED: 365243
+
+binning:
+  max_bins: 10
+  min_bin_rate: 0.05
+  monotonic: true
+
+selection:
+  min_iv: 0.02
+  max_correlation: 0.70
+
+scorecard:
+  # points to double the odds
+  pdo: 20
+  # score at which the odds of GOOD : BAD equal base_odds_good : 1
+  base_score: 600
+  base_odds_good: 19.0
+  min_pvalue: 0.05
+
+challenger:
+  n_estimators: 500
+  learning_rate: 0.05
+  max_depth: 4
+  subsample: 0.8
+  colsample_bytree: 0.8
+  early_stopping_rounds: 50
+
+decision_bands:
+  # score >= approve_min      -> APPROVE
+  # review_min <= score < 560 -> REVIEW
+  # score < review_min        -> DECLINE
+  approve_min: 560
+  review_min: 500
